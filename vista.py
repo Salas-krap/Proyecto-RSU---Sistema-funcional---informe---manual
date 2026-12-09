@@ -44,3 +44,69 @@ class App:
         self.reco = tk.StringVar()
         tk.Label(ventana, textvariable=self.reco, fg="blue").grid(row=10, column=0, columnspan=4)
         self.mostrar()
+
+    def datos(self):
+        return [v.get().strip() for v in self.vars]
+
+    def terminar(self, mensaje):
+        try:
+            modelo.guardar(self.lista)
+        except OSError:
+            messagebox.showerror("Error", "No se pudo guardar el archivo")
+        self.mostrar()
+        self.limpiar()
+        messagebox.showinfo("Aviso", mensaje)
+
+    def agregar(self):
+        d = self.datos()
+        error = modelo.validar(d)
+        if error:
+            messagebox.showwarning("Aviso", error)
+            return
+        m = modelo.crear(d)
+        self.lista.append(m)
+        self.terminar("Registro guardado\n" + m.recomendacion())
+
+    def mostrar(self, filas=None):
+        self.tabla.delete(*self.tabla.get_children())
+        for m in (self.lista if filas is None else filas):
+            self.tabla.insert("", "end", iid=str(self.lista.index(m)), values=m.datos())
+
+    def seleccionar(self, evento):
+        sel = self.tabla.selection()
+        if not sel:
+            return
+        m = self.lista[int(sel[0])]
+        for v, valor in zip(self.vars, m.datos()):
+            v.set(valor)
+        self.reco.set(m.recomendacion())
+
+    def actualizar(self):
+        sel = self.tabla.selection()
+        if not sel:
+            messagebox.showwarning("Aviso", "Seleccione una fila")
+            return
+        d = self.datos()
+        error = modelo.validar(d)
+        if error:
+            messagebox.showwarning("Aviso", error)
+            return
+        self.lista[int(sel[0])] = modelo.crear(d)
+        self.terminar("Registro actualizado")
+    def eliminar(self):
+        sel = self.tabla.selection()
+        if not sel:
+            messagebox.showwarning("Aviso", "Seleccione una fila")
+            return
+        if messagebox.askyesno("Confirmar", "¿Eliminar el registro?"):
+            self.lista.pop(int(sel[0]))
+            self.terminar("Registro eliminado")
+
+    def buscar(self):
+        texto = self.txt_buscar.get().lower()
+        self.mostrar([m for m in self.lista if texto in m.dueno.lower()])
+
+    def limpiar(self):
+        for v in self.vars:
+            v.set("")
+        self.reco.set("")
