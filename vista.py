@@ -93,20 +93,3 @@ class App:
             return
         self.lista[int(sel[0])] = modelo.crear(d)
         self.terminar("Registro actualizado")
-    def eliminar(self):
-        sel = self.tabla.selection()
-        if not sel:
-            messagebox.showwarning("Aviso", "Seleccione una fila")
-            return
-        if messagebox.askyesno("Confirmar", "¿Eliminar el registro?"):
-            self.lista.pop(int(sel[0]))
-            self.terminar("Registro eliminado")
-
-    def buscar(self):
-        texto = self.txt_buscar.get().lower()
-        self.mostrar([m for m in self.lista if texto in m.dueno.lower()])
-
-    def limpiar(self):
-        for v in self.vars:
-            v.set("")
-        self.reco.set("")
