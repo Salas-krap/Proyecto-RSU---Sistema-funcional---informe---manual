@@ -6,6 +6,23 @@ Aplicación de escritorio desarrollada en **Python** con **Tkinter** para regist
 
 ---
 
+## 📌 Tema
+
+**Campaña de Vacunación de Mascotas.** El sistema permite llevar el control de las vacunas aplicadas a perros, gatos y otras mascotas durante una campaña: quién es el dueño, qué vacuna se aplicó, quién la aplicó, cuándo y cuál es la fecha de la próxima dosis.
+
+## 👥 Integrantes
+
+| N.° | Apellidos y nombres 
+|---|---|---|
+| 1 | Salas Pacheco, Aldair José Aníbal|
+| 2 | Miriam Huaman kcente|
+
+- **Curso:** *(ALGORITMICA Y LENGUAJE DE PROGRAMACION ORIENTADA A OBJETOS)*
+- **Docente:** *(Delgado Sequeiros Redy Demetrio)*
+- **Universidad:** Universidad Andina del Cusco, Filial Quillabamba (Perú)
+
+---
+
 ## ✨ Características
 
 - **Registro completo (CRUD):** guardar, actualizar, eliminar y limpiar registros desde una sola ventana.
@@ -80,7 +97,7 @@ sudo apt install python3-tk
 
 ---
 
-## 🚀 Instalación y ejecución
+## 🚀 Cómo ejecutar el proyecto
 
 1. Clona el repositorio:
 
@@ -166,6 +183,44 @@ Cada registro es una lista con el siguiente orden:
 
 ---
 
+## ✅ Casos de prueba
+
+### 4.1 Pruebas de validación (`modelo.validar`)
+
+| N.º | Caso | Resultado esperado | Resultado |
+|---|---|---|---|
+| P1 | Todos los datos correctos | Sin error (`None`) | Aprobada |
+| P2 | Un campo vacío | «Complete todos los campos» | Aprobada |
+| P3 | Dueño solo con números (`12345`) | Mensaje: debe tener letras | Aprobada |
+| P4 | Mascota solo con números (`777`) | Mensaje: debe tener letras | Aprobada |
+| P5 | Fecha inexistente (`31/02/2026`) | Mensaje de fecha no válida | Aprobada |
+| P6 | Formato incorrecto (`2026-12-03`) | Mensaje de fecha no válida | Aprobada |
+| P7 | Próxima fecha igual a la de vacunación | «La próxima fecha debe ser posterior…» | Aprobada |
+| P8 | Próxima fecha anterior a la de vacunación | «La próxima fecha debe ser posterior…» | Aprobada |
+
+### 4.2 Pruebas de clases y almacenamiento
+
+| N.º | Caso | Resultado esperado | Resultado |
+|---|---|---|---|
+| P9 | `crear` con tipo Perro, Gato y Otro | Devuelve `Perro`, `Gato` y `Mascota`, cada una con su recomendación | Aprobada |
+| P10 | Guardar y volver a cargar un registro | Los datos cargados son idénticos a los guardados | Aprobada |
+| P11 | Archivo JSON dañado (`{no es json`) | Lista vacía y copia en `mascotas.json.bak` | Aprobada |
+| P12 | JSON con un tipo desconocido (`Ave`) | Lista vacía sin cerrar el programa | Aprobada |
+| P13 | Archivo `mascotas.json` inexistente | Lista vacía | Aprobada |
+
+### 4.3 Pruebas de la interfaz
+
+| N.º | Acción en pantalla | Resultado observado |
+|---|---|---|
+| P14 | Abrir el programa | Se cargan los 3 registros de ejemplo en la tabla |
+| P15 | Seleccionar una fila | El formulario se llena con sus datos y aparece la recomendación en azul |
+| P16 | Buscar «maría» (sin importar mayúsculas) | La tabla muestra solo el registro de María Condori |
+| P17 | Pulsar **Guardar** con el formulario vacío | Aviso «Complete todos los campos»; no se guarda nada |
+| P18 | Guardar un registro válido | Aviso «Registro guardado» con la recomendación; la fila aparece en la tabla y el formulario se limpia |
+| P19 | Pulsar **Eliminar** con una fila seleccionada | Pide confirmación; al cancelar, no se borra nada |
+
+---
+
 ## 🔮 Posibles mejoras
 
 - Alertas de vacunas próximas a vencer.
@@ -175,12 +230,6 @@ Cada registro es una lista con el siguiente orden:
 
 ---
 
-## 👨‍💻 Autor
-
-**Aldair José Aníbal Salas Pacheco**
-Estudiante de Ingeniería de Sistemas — Universidad Andina del Cusco, Filial Quillabamba (Perú)
-
----
 
 ## 📄 Licencia
 
