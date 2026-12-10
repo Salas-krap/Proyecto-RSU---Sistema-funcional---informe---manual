@@ -14,17 +14,14 @@ class App:
         ventana.rowconfigure(3, weight=1)
         self.lista = modelo.cargar()
  
-        tk.Label(ventana, text="Campaña de Vacunación de Mascotas", bg=AZUL, fg="white",
-                 font=("Arial", 18, "bold"), pady=12).grid(row=0, column=0, sticky="we")
+        tk.Label(ventana, text="Campaña de Vacunación de Mascotas", bg=AZUL, fg="white",font=("Arial", 18, "bold"), pady=12).grid(row=0, column=0, sticky="we")
  
-
         marco = tk.LabelFrame(ventana, padx=15, pady=10)
         marco.grid(row=1, column=0, padx=15, pady=10, sticky="we")
         marco.columnconfigure(1, weight=1)
         marco.columnconfigure(3, weight=1)
  
-        etiquetas = ["Nombre del Dueño", "Veterinario o Municipio", "Nombre de la Mascota", "Tipo de Mascota",
-                     "Tipo de Vacuna", "Fecha de Vacunación (dd/mm/aaaa)", "Próxima Fecha (dd/mm/aaaa)"]
+        etiquetas = ["Nombre del Dueño", "Veterinario o Municipio", "Nombre de la Mascota", "Tipo de Mascota", "Tipo de Vacuna", "Fecha de Vacunación (dd/mm/aaaa)", "Próxima Fecha (dd/mm/aaaa)"]
         posiciones = [(0, 0), (1, 0), (2, 0), (3, 0), (0, 2), (1, 2), (2, 2)]
         self.vars = [tk.StringVar() for e in etiquetas]
         for i, texto in enumerate(etiquetas):
@@ -33,7 +30,7 @@ class App:
             if texto == "Tipo de Mascota":
                 caja = ttk.Combobox(marco, textvariable=self.vars[i], values=["Perro", "Gato", "Otro"], state="readonly")
             elif texto == "Tipo de Vacuna":
-                caja = ttk.Combobox(marco, textvariable=self.vars[i], values=["Antirrábica", "Parvovirus", "Triple Felina"], state="readonly")
+                caja = ttk.Combobox(marco, textvariable=self.vars[i], values=["Antirrábica", "Parvovirus", "Triple Felina", "Moquillo", "Leucemia Felina"], state="readonly")
             else:
                 caja = tk.Entry(marco, textvariable=self.vars[i])
             caja.grid(row=fila, column=col + 1, sticky="we", padx=5, pady=5)
@@ -58,8 +55,7 @@ class App:
         self.txt_buscar.pack(side="left", padx=10)
         tk.Button(busqueda, text="Buscar", command=self.buscar).pack(side="left")
  
-        columnas = ("Dueño", "Veterinario/Municipio", "Mascota", "Tipo de Mascota",
-                    "Vacuna", "Fecha Vacunación", "Próxima Vacuna")
+        columnas = ("Dueño", "Veterinario/Municipio", "Nombre de la Mascota", "Tipo de Mascota","Vacuna", "Fecha Vacunación", "Próxima Vacuna")
         self.tabla = ttk.Treeview(registro, columns=columnas, show="headings", height=6)
         for c in columnas:
             self.tabla.heading(c, text=c)
