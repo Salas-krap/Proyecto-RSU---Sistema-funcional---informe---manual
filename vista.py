@@ -23,7 +23,7 @@ class App:
         marco.columnconfigure(1, weight=1)
         marco.columnconfigure(3, weight=1)
  
-        etiquetas = ["Nombre del Dueño", "Veterinario o Municipio", "Mascota", "Tipo de Mascota",
+        etiquetas = ["Nombre del Dueño", "Veterinario o Municipio", "Nombre de la Mascota", "Tipo de Mascota",
                      "Tipo de Vacuna", "Fecha de Vacunación (dd/mm/aaaa)", "Próxima Fecha (dd/mm/aaaa)"]
         posiciones = [(0, 0), (1, 0), (2, 0), (3, 0), (0, 2), (1, 2), (2, 2)]
         self.vars = [tk.StringVar() for e in etiquetas]
