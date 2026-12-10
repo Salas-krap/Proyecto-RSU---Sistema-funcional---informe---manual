@@ -19,7 +19,7 @@ Aplicación de escritorio desarrollada en **Python** con **Tkinter** para regist
 
 
 - **Curso:** *(ALGORITMICA Y LENGUAJE DE PROGRAMACION ORIENTADA A OBJETOS)*
-- **Docente:** *(Delgado SeqMiriam Huaman kcenteeiros Redy Demetrio)*
+- **Docente:** *(Delgado Redy Demetrio)*
 - **Universidad:** Universidad Andina del Cusco, Filial Quillabamba (Perú)
 
 ---
