@@ -12,13 +12,14 @@ Aplicación de escritorio desarrollada en **Python** con **Tkinter** para regist
 
 ## 👥 Integrantes
 
-| N.° | Apellidos y nombres 
+| N.° | Apellidos y nombres |
 |---|---|---|
-| 1 | Salas Pacheco, Aldair José Aníbal|
-| 2 | Miriam Huaman kcente|
+| 1 | Salas Pacheco, Aldair José Aníbal | 
+| 2 | Huaman kcente, Miriam  |
+
 
 - **Curso:** *(ALGORITMICA Y LENGUAJE DE PROGRAMACION ORIENTADA A OBJETOS)*
-- **Docente:** *(Delgado Sequeiros Redy Demetrio)*
+- **Docente:** *(Delgado SeqMiriam Huaman kcenteeiros Redy Demetrio)*
 - **Universidad:** Universidad Andina del Cusco, Filial Quillabamba (Perú)
 
 ---
