@@ -27,9 +27,6 @@ Aplicación de escritorio desarrollada en **Python** con **Tkinter** para regist
 
 - **Registro completo (CRUD):** guardar, actualizar, eliminar y limpiar registros desde una sola ventana.
 - **Búsqueda por dueño:** filtra la tabla de registros escribiendo el nombre del dueño.
-- **Recomendaciones automáticas** según el tipo de mascota:
-  - 🐶 Perro: parvovirus y moquillo.
-  - 🐱 Gato: triple felina.
   - Otro: consultar al veterinario.
 - **Validación de datos:**
   - Todos los campos son obligatorios.
